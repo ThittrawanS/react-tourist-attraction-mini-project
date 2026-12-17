@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import SearchBar from "../components/SearchBar";
+import SiteFooter from "../components/SiteFooter";
 import TripList from "../components/TripList";
 import { getTrips } from "../api/getTrips";
 import { addKeyword } from "../utils/keywords";
@@ -62,6 +63,8 @@ function HomePage() {
       {!isLoading && !errorMessage && (
         <TripList trips={trips} onTagClick={handleTagClick} />
       )}
+
+      <SiteFooter />
     </main>
   );
 }
