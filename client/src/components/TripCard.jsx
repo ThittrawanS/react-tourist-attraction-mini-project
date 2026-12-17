@@ -54,17 +54,26 @@ function TripCard({ trip, onTagClick }) {
 
   return (
     <article className="trip-card">
+      {/* กรอบนี้ล็อกขนาดรูปใหญ่ไว้เท่ากันทุกการ์ด
+          รูปจริงถูกครอปให้อยู่ในกรอบ ไม่ได้ยืดตามความยาวของข้อความ */}
       {mainPhoto && (
-        <img className="trip-cover" src={mainPhoto} alt={trip.title} />
+        <div className="trip-cover-frame">
+          <img className="trip-cover" src={mainPhoto} alt={trip.title} />
+        </div>
       )}
 
       <div className="trip-content">
         <h2 className="trip-title">{trip.title}</h2>
 
         <p className="trip-description">
-          <span className="trip-description-text">{description.text}</span>
-          {description.isTruncated ? "..." : ""}{" "}
-          {/* อ่านต่อเปิด url ของรายการนี้ในแท็บใหม่ */}
+          {/* คำอธิบายอยู่บรรทัดแรกบรรทัดเดียว ถ้ายาวกว่ากรอบจะตัดด้วย ... */}
+          <span className="trip-description-text">
+            {description.text}
+            {description.isTruncated ? "..." : ""}
+          </span>
+          {/* อ่านต่ออยู่บรรทัดที่ 2 เสมอ และชิดซ้าย
+              ไม่ไปเกาะท้ายประโยคทางขวาสุด ซึ่งกดยาก
+              เปิด url ของรายการนี้ในแท็บใหม่ */}
           <a
             className="read-more"
             href={trip.url}
@@ -77,6 +86,8 @@ function TripCard({ trip, onTagClick }) {
 
         <TagList tags={trip.tags} onTagClick={onTagClick} />
 
+        {/* รูปเล็ก 3 รูปกับปุ่มคัดลอกอยู่แถวล่าง
+            CSS ดันแถวนี้ลงไปชิดขอบล่างของรูปใหญ่ ไม่ว่าข้อความด้านบนจะสั้นหรือยาว */}
         <div className="trip-footer">
           <div className="trip-photos">
             {extraPhotos.map((photo) => (

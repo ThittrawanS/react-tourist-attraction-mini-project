@@ -2,9 +2,36 @@
   box-sizing: border-box;
 }
 
+/* LINE Seed Sans TH ดาวน์โหลดจาก seed.line.me ใช้ได้ตามสัญญา OFL
+   ไฟล์อยู่ที่ public/fonts เลยอ้างด้วยเส้นทาง /fonts/...
+   Rg คือน้ำหนักปกติ 400 ใช้กับเนื้อหา
+   Bd คือน้ำหนักหนา 700 ใช้กับหัวข้อและคำว่า หมวด
+   font-display: swap ให้โชว์ข้อความไปก่อน แล้วค่อยสลับมาเป็นฟอนต์นี้เมื่อโหลดเสร็จ */
+@font-face {
+  font-family: "LINE Seed Sans TH";
+  src: url("/fonts/LINESeedSansTH_W_Rg.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "LINE Seed Sans TH";
+  src: url("/fonts/LINESeedSansTH_W_Bd.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 body {
   margin: 0;
   background: #ffffff;
   color: #222222;
-  font-family: "Segoe UI", Tahoma, sans-serif;
+  font-family: "LINE Seed Sans TH", sans-serif;
+}
+
+/* ปุ่มกับช่องค้นหาไม่รับฟอนต์จาก body เอง เลยต้องกำหนดให้ด้วย */
+button,
+input {
+  font-family: inherit;
 }
