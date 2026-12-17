@@ -1,0 +1,296 @@
+/* กว้างพอให้ชื่อที่ยาวที่สุดอยู่บรรทัดเดียว
+   เช่น ล่าทางช้างเผือก และ Snowmobile ไม่ตกไปบรรทัดถัดไป */
+.page {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 48px 24px 80px;
+}
+
+/* สีหัวข้อส่งมาจาก pageTheme ไม่ได้กำหนดในไฟล์นี้ */
+.page-title {
+  margin: 0 0 20px;
+  text-align: center;
+  font-size: 56px;
+  font-weight: 700;
+}
+
+/* พื้นฟ้าต้องสูงอย่างน้อยเท่าหน้าจอ จะได้ไม่โผล่พื้นขาวด้านล่าง */
+.app-shell {
+  min-height: 100vh;
+}
+
+/* กล่องค้นหาทรงแคปซูล: ไอคอนอยู่ซ้าย ช่องพิมพ์อยู่กลาง ปุ่ม X อยู่ขวา */
+.search-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: min(100%, 720px);
+  margin: 0 auto 48px;
+  padding: 6px 10px 6px 18px;
+  border: 1px solid #e6e8ee;
+  border-radius: 999px;
+}
+
+.search-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  color: #9aa0a6;
+}
+
+.search-input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  padding: 10px 0;
+  text-align: left;
+  font-size: 16px;
+  color: #333333;
+  background: transparent;
+  outline: none;
+}
+
+.search-input::placeholder {
+  color: #b0b4bb;
+}
+
+/* ปุ่ม X ไม่มีพื้นหลัง เป็นแค่เครื่องหมายสำหรับล้างข้อความ */
+.search-clear {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 999px;
+  padding: 0;
+  background: transparent;
+  color: #6b7280;
+  cursor: pointer;
+}
+
+.search-clear svg {
+  width: 16px;
+  height: 16px;
+}
+
+.search-clear:hover {
+  background: #f3f4f6;
+  color: #111111;
+}
+
+.status-message {
+  text-align: center;
+  color: #666666;
+}
+
+/* ช่องว่างนี้คือพื้นฟ้าที่คั่นระหว่างกรอบขาวของแต่ละสถานที่ */
+.trip-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* แต่ละสถานที่เป็นการ์ดขาวของตัวเอง ไม่ให้เนื้อหาติดกันทั้งหน้า
+   gap 24px คือช่องว่างระหว่างรูปใหญ่กับคอลัมน์ข้อความ
+   align-items: stretch ให้รูปใหญ่สูงเท่าคอลัมน์ข้อความทุกใบ
+   สีพื้นส่งมาจาก pageTheme.card */
+.trip-card {
+  display: flex;
+  align-items: stretch;
+  gap: 24px;
+  padding: 20px;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(37, 99, 235, 0.08);
+}
+
+/* กรอบสูงเท่าคอลัมน์ข้อความ ทุกใบเลยสูงเท่ากัน
+   รูปถูกวางทับในกรอบ จึงไม่ดึงการ์ดให้สูงตามไฟล์รูป */
+.trip-cover-frame {
+  position: relative;
+  width: 220px;
+  flex-shrink: 0;
+  align-self: stretch;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #f3f3f3;
+}
+
+/* object-fit: cover ครอปให้เต็มกรอบ โดยไม่บิดสัดส่วนรูป
+   object-position: center เอาส่วนกลางของรูป ซึ่งเป็นส่วนสำคัญของภาพ */
+.trip-cover {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* ไม่ใช้ gap รวมทั้งคอลัมน์ เพราะแต่ละช่วงต้องการระยะไม่เท่ากัน */
+.trip-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* จองความสูงไว้ 1 บรรทัดเท่ากันทุกใบ
+   ชื่อที่สั้นกว่าจะไม่ทำให้การ์ดเตี้ยกว่าใบอื่น */
+.trip-title {
+  margin: 0;
+  min-height: calc(22px * 1.25);
+  font-size: 22px;
+  line-height: 1.25;
+}
+
+/* 8px คือระยะจากชื่อเรื่องลงมาถึงคำอธิบาย */
+.trip-description {
+  margin: 8px 0 0;
+  color: #4f4f4f;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+/* บังคับให้คำอธิบายจบในบรรทัดแรก
+   ส่วนที่เกินความกว้างจะถูกตัดและใส่ ... ให้ */
+.trip-description-text {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* ลิงก์อ่านต่อขึ้นบรรทัดใหม่ของตัวเอง คือบรรทัดที่ 2 และเริ่มจากฝั่งซ้าย */
+.read-more {
+  display: block;
+  width: fit-content;
+  color: #3b82f6;
+  text-decoration: underline;
+}
+
+/* 12px คือระยะจากคำอธิบายลงมาถึงแถวหมวด
+   หมวดแต่ละคำเป็นปุ่มเม็ดๆ แยกจากกัน ถ้าแถวไม่พอจะตัดขึ้นบรรทัดใหม่เอง */
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.tag-label {
+  color: #6b7280;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* รูปทรงของปุ่มอยู่ที่นี่ ส่วนสีพื้นกับสีตัวอักษรส่งมาจาก TagList
+   เพราะแต่ละหมวดคนละสี กำหนดไว้ที่ theme/colors.js */
+.tag-button {
+  border: none;
+  border-radius: 999px;
+  padding: 5px 12px;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+/* 16px คือระยะจากหมวดลงมาถึงรูปเล็ก เท่ากันทุกใบ
+   ปุ่มคัดลอกอยู่ฝั่งขวาและชิดล่างของแถวนี้ */
+.trip-footer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.trip-photos {
+  display: flex;
+  gap: 10px;
+}
+
+/* รูปเล็กขนาดเท่ากันทั้ง 3 รูป และครอปส่วนกลางเหมือนรูปใหญ่ */
+.trip-photos img {
+  width: 92px;
+  height: 92px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 14px;
+  background: #f3f3f3;
+}
+
+/* ปุ่มแคปซูลสีฟ้าอ่อน มีไอคอนลิงก์นำหน้าข้อความ */
+.copy-button {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 8px;
+  border: 1px solid #bfdbfe;
+  border-radius: 999px;
+  padding: 8px 16px;
+  background: #eff6ff;
+  color: #2563eb;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.copy-button svg {
+  width: 18px;
+  height: 18px;
+}
+
+.copy-button:hover {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+}
+
+.tag-button:hover {
+  opacity: 0.85;
+}
+
+/* เครดิตท้ายหน้า อยู่กึ่งกลางใต้รายการสถานที่
+   สีเทาอ่อนให้อ่านได้ แต่ไม่แย่งความสนใจจากการ์ด */
+.site-footer {
+  margin-top: 56px;
+  text-align: center;
+  color: #8b9cb3;
+  font-size: 14px;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+/* จอแคบกว่า 720px ให้เรียงลงแนวตั้ง: รูปใหญ่ก่อน แล้วค่อยเป็นข้อความกับรูปเล็ก
+   ยกเลิก min-height เพราะไม่ได้วางรูปเล็กให้ชิดขอบรูปใหญ่อีกต่อไป */
+@media (max-width: 720px) {
+  .page-title {
+    font-size: 40px;
+  }
+
+  .trip-card,
+  .trip-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .trip-cover-frame {
+    width: 100%;
+    height: 220px;
+  }
+
+  .trip-title {
+    min-height: 0;
+  }
+
+  .copy-button {
+    align-self: flex-end;
+  }
+}
