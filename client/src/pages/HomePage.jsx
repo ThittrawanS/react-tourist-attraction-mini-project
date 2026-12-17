@@ -3,6 +3,7 @@ import SearchBar from "../components/SearchBar";
 import TripList from "../components/TripList";
 import { getTrips } from "../api/getTrips";
 import { addKeyword } from "../utils/keywords";
+import { pageTheme } from "../theme/colors";
 
 function HomePage() {
   // เริ่มต้นด้วยข้อความว่าง เพื่อให้ตอนเปิดเว็บยังไม่มีการพิมพ์
@@ -49,7 +50,9 @@ function HomePage() {
 
   return (
     <main className="page">
-      <h1 className="page-title">เที่ยวไหนดี</h1>
+      <h1 className="page-title" style={{ color: pageTheme.title }}>
+        เที่ยวไหนดี
+      </h1>
       <SearchBar value={keywords} onChange={setKeywords} />
 
       {isLoading && <p className="status-message">กำลังโหลดข้อมูล...</p>}

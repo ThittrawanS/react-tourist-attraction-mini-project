@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import TagList from "./TagList";
 import { shortenDescription } from "../utils/format";
+import { pageTheme } from "../theme/colors";
 
 // บางเบราว์เซอร์ไม่ให้ใช้ clipboard API
 // เลยมีทางสำรองด้วยการเลือกข้อความแล้วสั่งคัดลอก
@@ -24,7 +25,7 @@ function TripCard({ trip, onTagClick }) {
   const description = shortenDescription(trip.description);
 
   // รูปแรกใน photos คือรูปใหญ่ ที่เหลืออีก 3 รูปคือรูปประกอบ
-  const photos = trip.photos ?? [];
+  const photos = trip.photos ? trip.photos : [];
   const mainPhoto = photos[0];
   const extraPhotos = photos.slice(1, 4);
 
@@ -53,7 +54,7 @@ function TripCard({ trip, onTagClick }) {
   }
 
   return (
-    <article className="trip-card">
+    <article className="trip-card" style={{ backgroundColor: pageTheme.card }}>
       {/* กรอบนี้ล็อกขนาดรูปใหญ่ไว้เท่ากันทุกการ์ด
           รูปจริงถูกครอปให้อยู่ในกรอบ ไม่ได้ยืดตามความยาวของข้อความ */}
       {mainPhoto && (
@@ -86,8 +87,7 @@ function TripCard({ trip, onTagClick }) {
 
         <TagList tags={trip.tags} onTagClick={onTagClick} />
 
-        {/* รูปเล็ก 3 รูปกับปุ่มคัดลอกอยู่แถวล่าง
-            CSS ดันแถวนี้ลงไปชิดขอบล่างของรูปใหญ่ ไม่ว่าข้อความด้านบนจะสั้นหรือยาว */}
+        {/* รูปเล็กอยู่ซ้าย ปุ่มคัดลอกอยู่ขวาและชิดล่างของแถวนี้ */}
         <div className="trip-footer">
           <div className="trip-photos">
             {extraPhotos.map((photo) => (
@@ -96,6 +96,23 @@ function TripCard({ trip, onTagClick }) {
           </div>
 
           <button type="button" className="copy-button" onClick={handleCopyLink}>
+            {/* ไอคอนลิงก์วาดด้วย SVG ไม่ได้ติดตั้งไลบรารีเพิ่ม */}
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M10 13a5 5 0 0 0 7.07.07l2.12-2.12a5 5 0 0 0-7.07-7.07L10.5 5.5"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+              />
+              <path
+                d="M14 11a5 5 0 0 0-7.07-.07L4.8 13.05a5 5 0 0 0 7.07 7.07L13.5 18.5"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+              />
+            </svg>
             {copyStatus || "คัดลอกลิงก์"}
           </button>
         </div>

@@ -1,3 +1,5 @@
+import { pageTheme } from "../theme/colors";
+
 // รับค่าปัจจุบันกับฟังก์ชันอัปเดตค่ามาจากหน้า Home
 // ตัวนี้ไม่รู้จัก Server ทำหน้าที่รับสิ่งที่ผู้ใช้พิมพ์อย่างเดียว
 function SearchBar({ value, onChange }) {
@@ -8,7 +10,11 @@ function SearchBar({ value, onChange }) {
   }
 
   return (
-    <form className="search-bar" onSubmit={handleSubmit}>
+    <form
+      className="search-bar"
+      style={{ backgroundColor: pageTheme.card }}
+      onSubmit={handleSubmit}
+    >
       {/* ไอคอนแว่นขยาย เป็นรูป SVG ไม่ได้ดึงจากไลบรารี */}
       <svg className="search-icon" viewBox="0 0 24 24" aria-hidden="true">
         <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" strokeWidth="2" />
